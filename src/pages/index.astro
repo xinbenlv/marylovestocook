@@ -115,6 +115,48 @@
   .member .who { font-size: 16px; margin-top: 6px; }
   .member .quote { font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; }
 
+  /* ---------- letter ---------- */
+  .letter-card {
+    position: relative;
+    max-width: 720px; margin: 0 auto;
+    background: var(--white);
+    border-radius: 22px;
+    padding: 46px 44px 38px;
+    box-shadow: 0 8px 0 rgba(74,55,40,.08);
+    transform: rotate(-.6deg);
+  }
+  .letter-card::before {
+    content: "";
+    position: absolute; inset: 12px;
+    border: 2px dashed var(--peach);
+    border-radius: 14px;
+    pointer-events: none;
+  }
+  .letter-tape {
+    position: absolute; top: -14px; left: 50%;
+    width: 110px; height: 30px;
+    background: var(--peach); opacity: .55;
+    transform: translateX(-50%) rotate(2deg);
+    border-radius: 4px;
+  }
+  .letter-stamp {
+    position: absolute; top: 24px; right: 26px;
+    transform: rotate(8deg);
+  }
+  .letter-stamp svg { width: 74px; height: 88px; }
+  .letter-title {
+    font-family: "ZCOOL KuaiLe", "PingFang SC", sans-serif;
+    font-size: 22px; color: var(--tomato); margin-bottom: 18px;
+  }
+  .letter-card p { margin-bottom: 14px; font-size: 15.5px; }
+  .letter-card p strong { color: var(--leaf-deep); }
+  .letter-sign {
+    margin-top: 24px; text-align: right;
+    font-family: "ZCOOL KuaiLe", "PingFang SC", sans-serif;
+    font-size: 18px; color: var(--ink);
+  }
+  .letter-sign .heart { color: var(--tomato); }
+
   /* ---------- footer ---------- */
   footer {
     text-align: center; padding: 56px 24px 40px; color: var(--ink-soft); font-size: 14px;
@@ -141,6 +183,9 @@
     .beibei-grid { grid-template-columns: 1fr; }
     .veggie-row { grid-template-columns: repeat(2, 1fr); }
     nav { display: none; }
+    .letter-card { padding: 40px 24px 32px; }
+    .letter-stamp { top: 14px; right: 12px; }
+    .letter-stamp svg { width: 58px; height: 70px; }
   }
 </style>
 </head>
@@ -169,6 +214,7 @@
       <a href="#beibei">肉松小贝</a>
       <a href="#garden">妈妈的菜园</a>
       <a href="#family">做给谁吃</a>
+      <a href="#letter">儿子想说</a>
     </nav>
   </header>
 
@@ -584,6 +630,39 @@
           <div class="quote">"每次聚会都抢着去她家。"</div>
         </div>
       </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= LETTER ================= -->
+<div class="wrap">
+  <section id="letter">
+    <h2 class="sec-title">儿子想说的<em>一段话</em></h2>
+    <p class="sec-note">A note from Mary's son — 写给妈妈，也写给来这里的你</p>
+    <div class="letter-card">
+      <div class="letter-tape" aria-hidden="true"></div>
+      <div class="letter-stamp" aria-hidden="true">
+        <!-- beibei stamp -->
+        <svg viewBox="0 0 74 88">
+          <rect x="2" y="2" width="70" height="84" rx="6" fill="#FDEBD2" stroke="#F4A259" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/>
+          <ellipse cx="37" cy="46" rx="20" ry="15" fill="#F0B96B"/>
+          <ellipse cx="37" cy="42" rx="19" ry="13" fill="#F6CD8B"/>
+          <g stroke="#C98A4B" stroke-width="1.6" stroke-linecap="round">
+            <line x1="25" y1="34" x2="21" y2="30"/><line x1="34" y1="31" x2="33" y2="26"/>
+            <line x1="42" y1="31" x2="44" y2="26"/><line x1="49" y1="35" x2="53" y2="32"/>
+          </g>
+          <path d="M31 44 q3 -4 6 0" fill="none" stroke="#4A3728" stroke-width="2" stroke-linecap="round"/>
+          <path d="M40 44 q3 -4 6 0" fill="none" stroke="#4A3728" stroke-width="2" stroke-linecap="round"/>
+          <path d="M33 50 Q37 54 41 50" fill="none" stroke="#4A3728" stroke-width="2" stroke-linecap="round"/>
+          <text x="37" y="76" text-anchor="middle" font-size="10" fill="#8A7361">爱的邮票</text>
+        </svg>
+      </div>
+      <div class="letter-title">关于我的妈妈 💌</div>
+      <p>妈妈以前在中国一个二线城市的三甲医院担任<strong>副主任护师</strong>，也是<strong>中国第一批注册营养师</strong>。她一辈子都在照顾别人的健康——在医院里深受病人和同事的爱戴，回到家里，又变着法儿地让我们吃得健康。</p>
+      <p>退休之后她还是闲不住。现在搬到了美国，惦记的仍然是那件事：让家人吃上健康的饭菜。她的证书都在中国，在美国不能从事医务和营养行业的专业咨询与医疗服务——但我觉得，她那一手好厨艺，至少可以香到大家。</p>
+      <p>所以我鼓励妈妈迈出这一步，做一些新的尝试，用她精湛的厨艺，把健康和美味分享给更多的人。</p>
+      <p>她是我心中的榜样。</p>
+      <div class="letter-sign">——儿子 Victor <span class="heart">❤️</span></div>
     </div>
   </section>
 </div>
