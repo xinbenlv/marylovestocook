@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>玛丽爱做菜 · Mary Loves to Cook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style is:global>
+  :root {
+    --cream: #FFF6EA;
+    --cream-deep: #FDEBD2;
+    --peach: #F4A259;
+    --tomato: #E76F51;
+    --leaf: #7CB56B;
+    --leaf-deep: #4E8A4E;
+    --ink: #4A3728;
+    --ink-soft: #8A7361;
+    --white: #FFFDF9;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  h1, h2, .kuaile { font-family: "ZCOOL KuaiLe", "PingFang SC", sans-serif; font-weight: 400; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- header ---------- */
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 0;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 22px; }
+  .logo .kuaile { color: var(--tomato); }
+  .logo-en { font-size: 12px; color: var(--ink-soft); letter-spacing: 1px; }
+  nav a {
+    text-decoration: none; color: var(--ink-soft); margin-left: 22px; font-size: 15px;
+  }
+  nav a:hover { color: var(--tomato); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 30px;
+    align-items: center; padding: 30px 0 60px;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 6vw, 58px);
+    color: var(--tomato);
+    line-height: 1.25;
+  }
+  .hero h1 span { color: var(--leaf-deep); }
+  .hero .sub {
+    margin: 18px 0 8px; font-size: 18px; color: var(--ink);
+  }
+  .hero .sub-en {
+    font-size: 14px; color: var(--ink-soft); font-style: italic;
+  }
+  .btns { margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 12px 26px; border-radius: 999px;
+    font-size: 16px; text-decoration: none; transition: transform .15s ease;
+    font-family: "ZCOOL KuaiLe", sans-serif;
+  }
+  .btn:hover { transform: translateY(-3px) rotate(-1deg); }
+  .btn-primary { background: var(--tomato); color: #fff; box-shadow: 0 6px 0 #c4543a; }
+  .btn-green { background: var(--leaf); color: #fff; box-shadow: 0 6px 0 var(--leaf-deep); }
+  .hero-art { text-align: center; }
+  .hero-art svg { width: 100%; max-width: 460px; height: auto; }
+
+  /* ---------- section base ---------- */
+  section { padding: 64px 0; }
+  .sec-title { text-align: center; margin-bottom: 8px; font-size: 34px; color: var(--ink); }
+  .sec-title em { font-style: normal; color: var(--tomato); }
+  .sec-note { text-align: center; color: var(--ink-soft); margin-bottom: 40px; font-size: 15px; }
+
+  /* ---------- beibei ---------- */
+  .beibei { background: var(--cream-deep); border-radius: 48px; }
+  .beibei-grid {
+    display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: center;
+  }
+  .beibei-art svg { width: 100%; max-width: 380px; height: auto; display: block; margin: 0 auto; }
+  .beibei-text p { margin-bottom: 14px; font-size: 16px; }
+  .tag-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .tag {
+    background: var(--white); border: 2px dashed var(--peach);
+    border-radius: 999px; padding: 6px 16px; font-size: 14px; color: var(--ink);
+  }
+
+  /* ---------- garden ---------- */
+  .veggie-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 10px;
+  }
+  .veggie-card {
+    background: var(--white); border-radius: 28px; padding: 26px 14px 18px;
+    text-align: center; box-shadow: 0 4px 0 rgba(74,55,40,.08);
+    transition: transform .15s ease;
+  }
+  .veggie-card:hover { transform: translateY(-5px) rotate(1deg); }
+  .veggie-card svg { width: 84px; height: 84px; }
+  .veggie-card .name { margin-top: 10px; font-size: 16px; }
+  .veggie-card .say { font-size: 13px; color: var(--ink-soft); }
+
+  /* ---------- family ---------- */
+  .family { background: var(--cream-deep); border-radius: 48px; }
+  .family-row {
+    display: flex; justify-content: center; gap: 28px; flex-wrap: wrap;
+  }
+  .member { text-align: center; width: 130px; }
+  .member svg { width: 104px; height: 104px; }
+  .member .who { font-size: 16px; margin-top: 6px; }
+  .member .quote { font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; }
+
+  /* ---------- footer ---------- */
+  footer {
+    text-align: center; padding: 56px 24px 40px; color: var(--ink-soft); font-size: 14px;
+  }
+  footer .kuaile { font-size: 20px; color: var(--tomato); }
+  footer .heartline { margin: 8px 0 4px; }
+
+  /* ---------- animations ---------- */
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes steam {
+    0% { opacity: 0; transform: translateY(6px) scaleX(1); }
+    35% { opacity: .8; }
+    100% { opacity: 0; transform: translateY(-16px) scaleX(1.25); }
+  }
+  .sun { animation: floaty 5s ease-in-out infinite; transform-origin: center; }
+  .steam path { animation: steam 2.8s ease-out infinite; }
+  .steam path:nth-child(2) { animation-delay: .9s; }
+  .steam path:nth-child(3) { animation-delay: 1.8s; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding-bottom: 30px; }
+    .btns { justify-content: center; }
+    .hero-art { order: -1; }
+    .beibei-grid { grid-template-columns: 1fr; }
+    .veggie-row { grid-template-columns: repeat(2, 1fr); }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <!-- little bun logo -->
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <circle cx="18" cy="20" r="13" fill="#F0B96B"/>
+        <circle cx="18" cy="17" r="12" fill="#F6CD8B"/>
+        <path d="M8 15 Q12 8 18 8 Q24 8 28 15" fill="none" stroke="#C98A4B" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="13" cy="18" r="1.3" fill="#4A3728"/>
+        <circle cx="23" cy="18" r="1.3" fill="#4A3728"/>
+        <path d="M15 22 Q18 24.5 21 22" fill="none" stroke="#4A3728" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="10.5" cy="21" r="1.8" fill="#F4A259" opacity=".7"/>
+        <circle cx="25.5" cy="21" r="1.8" fill="#F4A259" opacity=".7"/>
+      </svg>
+      <div>
+        <div class="kuaile">玛丽爱做菜</div>
+        <div class="logo-en">MARY LOVES TO COOK</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#beibei">肉松小贝</a>
+      <a href="#garden">妈妈的菜园</a>
+      <a href="#family">做给谁吃</a>
+    </nav>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>玛丽<span>爱</span>做菜</h1>
+      <p class="sub">一位退休后的妈妈，给最爱的家人<br>烤低升糖肉松小贝，也种自己的小菜园。</p>
+      <p class="sub-en">A mom who cooks with love — Mary Loves to Cook.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#beibei">看看肉松小贝 →</a>
+        <a class="btn btn-green" href="#garden">逛逛小菜园 →</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <!-- Mary holding a tray of beibei, garden at her feet -->
+      <svg viewBox="0 0 460 430" role="img" aria-label="卡通玛丽妈妈端着一盘肉松小贝，身旁是小菜园">
+        <!-- sun -->
+        <g class="sun">
+          <circle cx="392" cy="58" r="26" fill="#FFD97A"/>
+          <g stroke="#FFD97A" stroke-width="5" stroke-linecap="round">
+            <line x1="392" y1="16" x2="392" y2="26"/>
+            <line x1="392" y1="90" x2="392" y2="100"/>
+            <line x1="350" y1="58" x2="360" y2="58"/>
+            <line x1="424" y1="58" x2="434" y2="58"/>
+            <line x1="362" y1="28" x2="369" y2="35"/>
+            <line x1="415" y1="81" x2="422" y2="88"/>
+            <line x1="422" y1="28" x2="415" y2="35"/>
+            <line x1="369" y1="81" x2="362" y2="88"/>
+          </g>
+        </g>
+        <!-- ground -->
+        <ellipse cx="230" cy="396" rx="215" ry="30" fill="#E8D5B5"/>
+
+        <!-- ===== garden patch (left) ===== -->
+        <g>
+          <ellipse cx="86" cy="384" rx="72" ry="16" fill="#B98A5C"/>
+          <ellipse cx="86" cy="380" rx="72" ry="14" fill="#8C6239"/>
+          <!-- sprouts -->
+          <g stroke="#4E8A4E" stroke-width="4" stroke-linecap="round" fill="none">
+            <path d="M46 376 Q46 360 40 352"/>
+            <path d="M46 376 Q46 362 54 354"/>
+            <path d="M86 374 Q86 354 78 344"/>
+            <path d="M86 374 Q86 356 96 346"/>
+            <path d="M126 376 Q126 360 120 352"/>
+            <path d="M126 376 Q126 362 134 354"/>
+          </g>
+          <g fill="#7CB56B">
+            <ellipse cx="38" cy="350" rx="8" ry="5" transform="rotate(-30 38 350)"/>
+            <ellipse cx="56" cy="352" rx="8" ry="5" transform="rotate(30 56 352)"/>
+            <ellipse cx="76" cy="341" rx="9" ry="6" transform="rotate(-30 76 341)"/>
+            <ellipse cx="98" cy="343" rx="9" ry="6" transform="rotate(30 98 343)"/>
+            <ellipse cx="118" cy="350" rx="8" ry="5" transform="rotate(-30 118 350)"/>
+            <ellipse cx="136" cy="352" rx="8" ry="5" transform="rotate(30 136 352)"/>
+          </g>
+          <!-- tomato plant -->
+          <g>
+            <path d="M160 380 Q158 340 162 322" stroke="#4E8A4E" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="150" cy="340" r="9" fill="#E76F51"/>
+            <circle cx="172" cy="330" r="9" fill="#E76F51"/>
+            <circle cx="153" cy="343" r="2.5" fill="#FFF6EA" opacity=".55"/>
+            <circle cx="175" cy="333" r="2.5" fill="#FFF6EA" opacity=".55"/>
+            <ellipse cx="162" cy="318" rx="9" ry="5" fill="#7CB56B" transform="rotate(-15 162 318)"/>
+          </g>
+          <!-- watering can -->
+          <g transform="translate(14 330) rotate(-8)">
+            <rect x="0" y="12" width="34" height="24" rx="8" fill="#8FB8C9"/>
+            <path d="M34 18 L52 8 L54 13 L36 24 Z" fill="#8FB8C9"/>
+            <circle cx="53" cy="10" r="6" fill="#7AA5B8"/>
+            <path d="M4 12 Q17 0 30 12" fill="none" stroke="#7AA5B8" stroke-width="4"/>
+          </g>
+        </g>
+
+        <!-- ===== Mary ===== -->
+        <g>
+          <!-- legs / dress bottom -->
+          <path d="M195 392 Q230 400 265 392 L258 300 L202 300 Z" fill="#5E8FA3"/>
+          <!-- shoes -->
+          <ellipse cx="212" cy="396" rx="14" ry="7" fill="#4A3728"/>
+          <ellipse cx="248" cy="396" rx="14" ry="7" fill="#4A3728"/>
+          <!-- body / dress -->
+          <path d="M230 190 C196 190 184 226 186 268 C188 306 200 318 230 318 C260 318 272 306 274 268 C276 226 264 190 230 190 Z" fill="#5E8FA3"/>
+          <!-- apron -->
+          <path d="M230 208 C208 208 199 236 200 268 C201 300 212 312 230 312 C248 312 259 300 260 268 C261 236 252 208 230 208 Z" fill="#F4A259"/>
+          <rect x="216" y="196" width="28" height="20" rx="8" fill="#F4A259"/>
+          <!-- apron heart -->
+          <path d="M230 262 c-3-7-14-7-14 1 c0 6 8 11 14 15 c6-4 14-9 14-15 c0-8-11-8-14-1 Z" fill="#E76F51"/>
+          <!-- apron pocket stitches -->
+          <path d="M214 288 Q230 296 246 288" stroke="#C98A4B" stroke-width="2.5" fill="none" stroke-dasharray="4 5" stroke-linecap="round"/>
+
+          <!-- arms holding tray -->
+          <path d="M192 232 Q170 260 186 282 Q194 290 204 284" fill="none" stroke="#F7C9A3" stroke-width="14" stroke-linecap="round"/>
+          <path d="M268 232 Q290 260 274 282 Q266 290 256 284" fill="none" stroke="#F7C9A3" stroke-width="14" stroke-linecap="round"/>
+          <!-- sleeves -->
+          <path d="M196 224 Q182 240 180 252" fill="none" stroke="#5E8FA3" stroke-width="18" stroke-linecap="round"/>
+          <path d="M264 224 Q278 240 280 252" fill="none" stroke="#5E8FA3" stroke-width="18" stroke-linecap="round"/>
+
+          <!-- tray -->
+          <g>
+            <ellipse cx="230" cy="292" rx="58" ry="13" fill="#C98A4B"/>
+            <ellipse cx="230" cy="288" rx="58" ry="12" fill="#E8B778"/>
+            <!-- three beibei on tray -->
+            <g>
+              <ellipse cx="196" cy="278" rx="17" ry="13" fill="#F0B96B"/>
+              <ellipse cx="196" cy="274" rx="16" ry="11" fill="#F6CD8B"/>
+              <g stroke="#C98A4B" stroke-width="1.6" stroke-linecap="round">
+                <line x1="186" y1="268" x2="182" y2="264"/><line x1="194" y1="265" x2="192" y2="260"/>
+                <line x1="202" y1="265" x2="204" y2="260"/><line x1="208" y1="269" x2="212" y2="266"/>
+              </g>
+            </g>
+            <g>
+              <ellipse cx="230" cy="274" rx="17" ry="13" fill="#F0B96B"/>
+              <ellipse cx="230" cy="270" rx="16" ry="11" fill="#F6CD8B"/>
+              <g stroke="#C98A4B" stroke-width="1.6" stroke-linecap="round">
+                <line x1="220" y1="264" x2="216" y2="260"/><line x1="228" y1="261" x2="226" y2="256"/>
+                <line x1="236" y1="261" x2="238" y2="256"/><line x1="242" y1="265" x2="246" y2="262"/>
+              </g>
+            </g>
+            <g>
+              <ellipse cx="264" cy="278" rx="17" ry="13" fill="#F0B96B"/>
+              <ellipse cx="264" cy="274" rx="16" ry="11" fill="#F6CD8B"/>
+              <g stroke="#C98A4B" stroke-width="1.6" stroke-linecap="round">
+                <line x1="254" y1="268" x2="250" y2="264"/><line x1="262" y1="265" x2="260" y2="260"/>
+                <line x1="270" y1="265" x2="272" y2="260"/><line x1="276" y1="269" x2="280" y2="266"/>
+              </g>
+            </g>
+          </g>
+          <!-- steam -->
+          <g class="steam" stroke="#C9B49A" stroke-width="3" fill="none" stroke-linecap="round">
+            <path d="M204 252 q4 -8 0 -14"/>
+            <path d="M230 248 q4 -8 0 -14"/>
+            <path d="M256 252 q4 -8 0 -14"/>
+          </g>
+
+          <!-- head -->
+          <g>
+            <!-- Teresa-Teng bob: full crown, side part, ends tucked in at the jaw -->
+            <path d="M230 82 C188 82 169 108 168 142 C167 166 174 184 189 194 Q200 200 206 191 Q230 181 254 191 Q260 200 271 194 C286 184 293 166 292 142 C291 108 272 82 230 82 Z" fill="#272428"/>
+            <!-- face -->
+            <circle cx="230" cy="146" r="43" fill="#F7C9A3"/>
+            <!-- side-swept fringe: part on the left, sweeping right across the brow (lighter front layer) -->
+            <path d="M204 96 Q240 84 260 102 Q272 114 268 136 Q261 146 250 140 Q256 128 244 122 Q228 114 218 106 Q209 100 204 96 Z" fill="#46404A"/>
+            <!-- parting: sliver of forehead showing at the side part -->
+            <path d="M196 114 Q201 96 209 92 Q206 104 211 114 Q203 109 196 114 Z" fill="#F7C9A3"/>
+            <!-- soft wave highlights -->
+            <g fill="none" stroke="#544C59" stroke-width="3" stroke-linecap="round">
+              <path d="M178 126 q-7 16 0 32"/>
+              <path d="M283 126 q7 16 0 32"/>
+              <path d="M188 164 q-2 10 5 17"/>
+              <path d="M273 164 q2 10 -5 17"/>
+              <path d="M226 86 q14 -2 26 8"/>
+            </g>
+            <!-- a few silver strands -->
+            <g fill="none" stroke="#DEDCE2" stroke-width="2.2" stroke-linecap="round" opacity=".85">
+              <path d="M252 92 Q264 102 269 116"/>
+              <path d="M181 122 Q176 142 181 162"/>
+              <path d="M288 146 Q289 164 283 180"/>
+              <path d="M214 96 Q228 102 240 108"/>
+            </g>
+            <!-- happy closed eyes -->
+            <path d="M206 144 q7 -8 14 0" fill="none" stroke="#4A3728" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M240 144 q7 -8 14 0" fill="none" stroke="#4A3728" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- blush -->
+            <circle cx="204" cy="158" r="7" fill="#F4A259" opacity=".55"/>
+            <circle cx="256" cy="158" r="7" fill="#F4A259" opacity=".55"/>
+            <!-- smile -->
+            <path d="M218 166 Q230 178 242 166" fill="none" stroke="#4A3728" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- nose -->
+            <path d="M228 152 q3 4 0 7" fill="none" stroke="#E0A87E" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </g>
+
+        <!-- little bird -->
+        <g transform="translate(330 330)">
+          <ellipse cx="0" cy="0" rx="14" ry="11" fill="#8FB8C9"/>
+          <circle cx="11" cy="-7" r="8" fill="#8FB8C9"/>
+          <circle cx="13.5" cy="-8.5" r="1.6" fill="#4A3728"/>
+          <path d="M18 -6 l7 2 l-7 2 Z" fill="#F4A259"/>
+          <path d="M-4 -2 q-8 -6 -12 -2 q4 6 12 6 Z" fill="#7AA5B8"/>
+          <g stroke="#8C6239" stroke-width="2" stroke-linecap="round">
+            <line x1="-4" y1="10" x2="-4" y2="16"/>
+            <line x1="4" y1="10" x2="4" y2="16"/>
+          </g>
+        </g>
+
+        <!-- floating hearts -->
+        <g fill="#E76F51" opacity=".75">
+          <path d="M310 120 c-2-5-10-5-10 1 c0 4 6 8 10 11 c4-3 10-7 10-11 c0-6-8-6-10-1 Z"/>
+          <path d="M140 90 c-1.5-4-8-4-8 .8 c0 3.2 4.8 6.4 8 8.8 c3.2-2.4 8-5.6 8-8.8 c0-4.8-6.5-4.8-8-.8 Z" opacity=".6"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+</div>
+
+<!-- ================= BEIBEI ================= -->
+<div class="wrap">
+  <section class="beibei" id="beibei">
+    <div class="wrap">
+      <h2 class="sec-title">招牌 · <em>低升糖肉松小贝</em></h2>
+      <p class="sec-note">Low-GI Pork Floss Beibei — 软软的蛋糕，升糖慢一点，安心多一点</p>
+      <div class="beibei-grid">
+        <div class="beibei-art">
+          <svg viewBox="0 0 380 300" role="img" aria-label="一盘卡通肉松小贝">
+            <!-- plate -->
+            <ellipse cx="190" cy="240" rx="150" ry="34" fill="#FFFDF9"/>
+            <ellipse cx="190" cy="234" rx="150" ry="32" fill="#FDEBD2"/>
+            <ellipse cx="190" cy="234" rx="118" ry="24" fill="#FFFDF9"/>
+            <!-- big beibei: two layers + cream -->
+            <g>
+              <ellipse cx="190" cy="196" rx="72" ry="40" fill="#F0B96B"/>
+              <ellipse cx="190" cy="188" rx="72" ry="40" fill="#F6CD8B"/>
+              <!-- cream line -->
+              <path d="M124 192 q10 10 22 2 q10 8 22 2 q10 8 22 2 q10 8 22 2 q10 8 22 2 q10 6 22 0" fill="none" stroke="#FFFDF9" stroke-width="7" stroke-linecap="round"/>
+              <ellipse cx="190" cy="158" rx="58" ry="30" fill="#F6CD8B"/>
+              <!-- floss fuzz -->
+              <g stroke="#C98A4B" stroke-width="2.2" stroke-linecap="round">
+                <line x1="146" y1="146" x2="138" y2="138"/><line x1="160" y1="136" x2="155" y2="127"/>
+                <line x1="178" y1="130" x2="176" y2="121"/><line x1="196" y1="129" x2="198" y2="120"/>
+                <line x1="214" y1="133" x2="219" y2="125"/><line x1="232" y1="142" x2="240" y2="135"/>
+                <line x1="243" y1="153" x2="252" y2="149"/><line x1="136" y1="157" x2="127" y2="153"/>
+                <line x1="150" y1="170" x2="142" y2="176"/><line x1="236" y1="168" x2="244" y2="174"/>
+              </g>
+              <!-- happy face -->
+              <path d="M170 166 q5 -6 10 0" fill="none" stroke="#4A3728" stroke-width="3" stroke-linecap="round"/>
+              <path d="M200 166 q5 -6 10 0" fill="none" stroke="#4A3728" stroke-width="3" stroke-linecap="round"/>
+              <path d="M182 176 Q190 184 198 176" fill="none" stroke="#4A3728" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="164" cy="176" r="5" fill="#F4A259" opacity=".6"/>
+              <circle cx="216" cy="176" r="5" fill="#F4A259" opacity=".6"/>
+            </g>
+            <!-- two mini beibei -->
+            <g>
+              <ellipse cx="86" cy="222" rx="30" ry="18" fill="#F0B96B"/>
+              <ellipse cx="86" cy="216" rx="30" ry="17" fill="#F6CD8B"/>
+              <g stroke="#C98A4B" stroke-width="1.8" stroke-linecap="round">
+                <line x1="70" y1="206" x2="64" y2="200"/><line x1="84" y1="202" x2="83" y2="195"/>
+                <line x1="98" y1="204" x2="102" y2="198"/>
+              </g>
+            </g>
+            <g>
+              <ellipse cx="296" cy="222" rx="30" ry="18" fill="#F0B96B"/>
+              <ellipse cx="296" cy="216" rx="30" ry="17" fill="#F6CD8B"/>
+              <g stroke="#C98A4B" stroke-width="1.8" stroke-linecap="round">
+                <line x1="280" y1="206" x2="274" y2="200"/><line x1="294" y1="202" x2="293" y2="195"/>
+                <line x1="308" y1="204" x2="312" y2="198"/>
+              </g>
+            </g>
+            <!-- steam -->
+            <g class="steam" stroke="#C9B49A" stroke-width="3.5" fill="none" stroke-linecap="round">
+              <path d="M160 112 q6 -12 0 -22"/>
+              <path d="M190 106 q6 -12 0 -22"/>
+              <path d="M220 112 q6 -12 0 -22"/>
+            </g>
+            <!-- sparkles -->
+            <g fill="#F4A259">
+              <circle cx="66" cy="130" r="4"/>
+              <circle cx="322" cy="120" r="5"/>
+              <circle cx="300" cy="80" r="3"/>
+            </g>
+          </svg>
+        </div>
+        <div class="beibei-text">
+          <p><strong>玛丽的低升糖肉松小贝</strong>，用低升糖配方做的蛋糕胚，松软得像云朵，中间抹上一层沙拉酱，外面滚满厚厚的肉松——咸香和奶香在嘴里一起化开。</p>
+          <p>每一颗都是当天现做，先做给家里人吃，家里人点头了，才拿得出手。</p>
+          <div class="tag-row">
+            <span class="tag">🌿 低升糖配方</span>
+            <span class="tag">🥚 当天现烤</span>
+            <span class="tag">☁️ 云朵蛋糕胚</span>
+            <span class="tag">✨ 肉松裹满满</span>
+            <span class="tag">❤️ 家人试吃认证</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= GARDEN ================= -->
+<div class="wrap">
+  <section id="garden">
+    <h2 class="sec-title">妈妈的<em>小菜园</em></h2>
+    <p class="sec-note">Mary's Little Garden — 自己种的菜，吃得放心</p>
+    <div class="veggie-row">
+      <div class="veggie-card">
+        <svg viewBox="0 0 84 84" aria-label="小白菜">
+          <path d="M42 74 C30 74 24 64 24 52 L60 52 C60 64 54 74 42 74 Z" fill="#EAF2E0"/>
+          <path d="M30 52 Q22 30 30 16 Q40 30 38 52 Z" fill="#7CB56B"/>
+          <path d="M54 52 Q62 30 54 16 Q44 30 46 52 Z" fill="#7CB56B"/>
+          <path d="M42 52 Q38 24 42 10 Q46 24 42 52 Z" fill="#4E8A4E"/>
+          <path d="M34 62 q4 -5 8 0" fill="none" stroke="#4A3728" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M46 62 q4 -5 8 0" fill="none" stroke="#4A3728" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <div class="name">小白菜</div>
+        <div class="say">清炒就很甜</div>
+      </div>
+      <div class="veggie-card">
+        <svg viewBox="0 0 84 84" aria-label="番茄">
+          <circle cx="42" cy="48" r="26" fill="#E76F51"/>
+          <circle cx="34" cy="42" r="6" fill="#FFF6EA" opacity=".4"/>
+          <path d="M42 22 Q40 14 42 8" stroke="#4E8A4E" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <g fill="#7CB56B">
+            <ellipse cx="34" cy="22" rx="9" ry="4" transform="rotate(-20 34 22)"/>
+            <ellipse cx="50" cy="22" rx="9" ry="4" transform="rotate(20 50 22)"/>
+          </g>
+          <path d="M34 52 q4 5 8 0" fill="none" stroke="#7A2E1C" stroke-width="2.5" stroke-linecap="round" transform="translate(0 2)"/>
+        </svg>
+        <div class="name">小番茄</div>
+        <div class="say">阳台晒足了太阳</div>
+      </div>
+      <div class="veggie-card">
+        <svg viewBox="0 0 84 84" aria-label="小葱">
+          <g stroke-linecap="round" fill="none">
+            <path d="M36 74 Q34 40 26 16" stroke="#4E8A4E" stroke-width="7"/>
+            <path d="M42 74 Q42 36 42 10" stroke="#7CB56B" stroke-width="7"/>
+            <path d="M48 74 Q50 40 58 16" stroke="#4E8A4E" stroke-width="7"/>
+          </g>
+          <ellipse cx="42" cy="74" rx="12" ry="6" fill="#EAF2E0"/>
+        </svg>
+        <div class="name">小葱</div>
+        <div class="say">撒哪儿哪儿香</div>
+      </div>
+      <div class="veggie-card">
+        <svg viewBox="0 0 84 84" aria-label="黄瓜">
+          <path d="M26 66 Q14 46 30 28 Q46 12 62 22 Q70 28 64 36 Q56 30 46 38 Q34 48 40 60 Q44 70 34 72 Q28 72 26 66 Z" fill="#7CB56B"/>
+          <g fill="#4E8A4E">
+            <circle cx="34" cy="56" r="2"/><circle cx="38" cy="44" r="2"/>
+            <circle cx="48" cy="34" r="2"/><circle cx="58" cy="28" r="2"/>
+          </g>
+          <path d="M64 22 q6 -6 10 -4" stroke="#4E8A4E" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="name">黄瓜</div>
+        <div class="say">拍一拍就开饭</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= FAMILY ================= -->
+<div class="wrap">
+  <section class="family" id="family">
+    <div class="wrap">
+      <h2 class="sec-title">这些菜，都是<em>做给爱的人</em></h2>
+      <p class="sec-note">先喂饱一家人，再香给全世界</p>
+      <div class="family-row">
+        <div class="member">
+          <svg viewBox="0 0 104 104" aria-label="丈夫">
+            <circle cx="52" cy="52" r="48" fill="#FFFDF9"/>
+            <circle cx="52" cy="56" r="30" fill="#F7C9A3"/>
+            <path d="M24 52 Q26 26 52 26 Q78 26 80 52 Q70 40 52 40 Q34 40 24 52 Z" fill="#C9C9CE"/>
+            <path d="M40 58 q4 -5 8 0 M56 58 q4 -5 8 0" fill="none" stroke="#4A3728" stroke-width="3" stroke-linecap="round"/>
+            <path d="M44 70 Q52 76 60 70" fill="none" stroke="#4A3728" stroke-width="3" stroke-linecap="round"/>
+            <rect x="36" y="60" width="12" height="9" rx="4" fill="none" stroke="#8A7361" stroke-width="2.5"/>
+            <rect x="56" y="60" width="12" height="9" rx="4" fill="none" stroke="#8A7361" stroke-width="2.5"/>
+            <line x1="48" y1="63" x2="56" y2="63" stroke="#8A7361" stroke-width="2.5"/>
+          </svg>
+          <div class="who">老伴</div>
+          <div class="quote">"吃了四十年，还没吃腻。"</div>
+        </div>
+        <div class="member">
+          <svg viewBox="0 0 104 104" aria-label="儿子">
+            <circle cx="52" cy="52" r="48" fill="#FFFDF9"/>
+            <circle cx="52" cy="56" r="30" fill="#F7C9A3"/>
+            <path d="M26 50 Q28 26 52 26 Q76 26 78 50 Q66 38 52 38 Q38 38 26 50 Z" fill="#4A3728"/>
+            <path d="M40 56 q4 -5 8 0 M56 56 q4 -5 8 0" fill="none" stroke="#4A3728" stroke-width="3" stroke-linecap="round"/>
+            <path d="M44 68 Q52 76 60 68" fill="none" stroke="#4A3728" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="38" cy="64" r="4" fill="#F4A259" opacity=".5"/>
+            <circle cx="66" cy="64" r="4" fill="#F4A259" opacity=".5"/>
+          </svg>
+          <div class="who">儿子</div>
+          <div class="quote">"我妈的小贝，全球限量。"</div>
+        </div>
+        <div class="member">
+          <svg viewBox="0 0 104 104" aria-label="儿媳">
+            <circle cx="52" cy="52" r="48" fill="#FFFDF9"/>
+            <circle cx="52" cy="56" r="30" fill="#F7C9A3"/>
+            <path d="M24 62 Q22 26 52 26 Q82 26 80 62 Q76 44 68 40 Q70 54 66 60 Q64 42 52 40 Q40 42 38 60 Q34 54 36 40 Q28 44 24 62 Z" fill="#6B4A38"/>
+            <path d="M40 58 q4 -5 8 0 M56 58 q4 -5 8 0" fill="none" stroke="#4A3728" stroke-width="3" stroke-linecap="round"/>
+            <path d="M44 70 Q52 77 60 70" fill="none" stroke="#4A3728" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="38" cy="65" r="4" fill="#E76F51" opacity=".45"/>
+            <circle cx="66" cy="65" r="4" fill="#E76F51" opacity=".45"/>
+          </svg>
+          <div class="who">儿媳</div>
+          <div class="quote">"婆婆种的菜，比超市新鲜。"</div>
+        </div>
+        <div class="member">
+          <svg viewBox="0 0 104 104" aria-label="小孙子">
+            <circle cx="52" cy="52" r="48" fill="#FFFDF9"/>
+            <circle cx="52" cy="58" r="28" fill="#F7C9A3"/>
+            <path d="M32 48 Q34 30 52 30 Q70 30 72 48 Q62 40 52 40 Q42 40 32 48 Z" fill="#4A3728"/>
+            <path d="M52 30 Q50 22 54 18" stroke="#4A3728" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <circle cx="42" cy="58" r="3" fill="#4A3728"/>
+            <circle cx="62" cy="58" r="3" fill="#4A3728"/>
+            <path d="M44 68 Q52 78 60 68" fill="none" stroke="#4A3728" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="36" cy="66" r="5" fill="#F4A259" opacity=".55"/>
+            <circle cx="68" cy="66" r="5" fill="#F4A259" opacity=".55"/>
+          </svg>
+          <div class="who">小孙子</div>
+          <div class="quote">"奶奶！还要！"</div>
+        </div>
+        <div class="member">
+          <svg viewBox="0 0 104 104" aria-label="亲朋好友">
+            <circle cx="52" cy="52" r="48" fill="#FFFDF9"/>
+            <circle cx="38" cy="58" r="20" fill="#F7C9A3"/>
+            <circle cx="68" cy="56" r="17" fill="#F0B996"/>
+            <path d="M20 52 Q22 34 38 34 Q54 34 56 52 Q46 44 38 44 Q30 44 20 52 Z" fill="#6B6B70"/>
+            <path d="M54 50 Q56 36 68 36 Q80 36 82 50 Q74 44 68 44 Q62 44 54 50 Z" fill="#8A6E5A"/>
+            <path d="M32 60 q3 -4 6 0 M42 60 q-1 -2 -2 -2" fill="none" stroke="#4A3728" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M63 58 q3 -4 6 0" fill="none" stroke="#4A3728" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M32 68 Q38 73 44 68" fill="none" stroke="#4A3728" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M63 66 Q68 70 73 66" fill="none" stroke="#4A3728" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <div class="who">亲朋好友</div>
+          <div class="quote">"每次聚会都抢着去她家。"</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="kuaile">玛丽爱做菜</div>
+  <div class="heartline">用一辈子的火候，做一颗小小的贝 ❤️</div>
+  <div>Mary Loves to Cook · marylovestocook.apps.zzn.im</div>
+</footer>
+
+</body>
+</html>
